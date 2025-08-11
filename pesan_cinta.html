@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teks Tersembunyi</title>
+    <!-- Tailwind CSS untuk styling. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Menggunakan font Inter untuk tampilan yang lebih modern */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Warna latar belakang abu-abu muda */
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <!-- Kontainer utama dengan styling Tailwind -->
+    <div class="max-w-2xl w-full bg-white p-8 rounded-2xl shadow-xl transition-all duration-300 transform hover:scale-105">
+        <h1 class="text-3xl font-bold text-gray-800 mb-6 text-center">Teks Tersembunyi</h1>
+        
+        <!-- Tombol untuk menyembunyikan/menampilkan teks -->
+        <button id="toggleButton" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full transition duration-300 shadow-lg hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+            Tampilkan Teks
+        </button>
+
+        <!-- Div yang berisi teks tersembunyi dengan latar belakang gradasi cinta -->
+        <div id="hiddenTextContainer" class="mt-8 transition-all duration-500 max-h-0 overflow-hidden opacity-0 p-6 rounded-xl bg-gradient-to-r from-pink-500 to-red-500 shadow-lg">
+            <p class="text-white text-2xl font-bold leading-relaxed text-center">
+                selpi dan ade selamanya ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Mendapatkan elemen tombol dan kontainer teks
+        const toggleButton = document.getElementById('toggleButton');
+        const hiddenTextContainer = document.getElementById('hiddenTextContainer');
+
+        // Menambahkan event listener untuk tombol
+        toggleButton.addEventListener('click', () => {
+            // Memeriksa apakah kontainer teks memiliki class 'max-h-0' dan 'opacity-0'
+            const isHidden = hiddenTextContainer.classList.contains('max-h-0');
+
+            if (isHidden) {
+                // Jika tersembunyi, hapus class untuk menampilkannya
+                hiddenTextContainer.classList.remove('max-h-0', 'opacity-0');
+                hiddenTextContainer.classList.add('max-h-96', 'opacity-100');
+
+                // Mengubah teks tombol
+                toggleButton.textContent = 'Sembunyikan Teks';
+            } else {
+                // Jika ditampilkan, tambahkan class untuk menyembunyikannya
+                hiddenTextContainer.classList.remove('max-h-96', 'opacity-100');
+                hiddenTextContainer.classList.add('max-h-0', 'opacity-0');
+                
+                // Mengubah teks tombol
+                toggleButton.textContent = 'Tampilkan Teks';
+            }
+        });
+    </script>
+</body>
+</html>
